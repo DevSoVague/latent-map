@@ -7,7 +7,7 @@
 
 *We have also integrated a WebScraper, which finds out every publicly available information about You.*
 
-**Built at CMU x Anthropic Claude Builder Club Hackathon, April 2026** · [Run it locally](#running-locally)
+**Personal project built with Claude, April 2026** · [Run it locally](#running-locally)
 Theme: Creative Flourishing
 
 **Team:** Devavrath Sandeep and Haiya Niraj Shah
@@ -452,8 +452,8 @@ Flask Server (server.py)
 **Requirements:** Python 3.10+ and an Anthropic API key. macOS or Linux for the RAG features (Milvus Lite has no Windows build; on Windows point `MILVUS_URI` at a Milvus server instead).
 
 ```bash
-git clone https://github.com/DevSoVague/CMU-Claude-Hackathon.git
-cd CMU-Claude-Hackathon
+git clone https://github.com/DevSoVague/latent-map.git
+cd latent-map
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt     # flask + requests for the core app; pymilvus, sentence-transformers, PyPDF2 for RAG
 
@@ -481,7 +481,7 @@ By default Milvus runs embedded (Milvus Lite, a single file at `./rag_index/milv
 | `EMBED_DEVICE` | no | `cpu` (default), `mps` or `cuda` |
 | `FLASK_SECRET` | no | Flask session secret (random per start if unset) |
 
-Note: the indexer module used at the hackathon was never committed, so `indexer.py` in this repo is a rebuild that implements the same interface `server.py` calls (Milvus storage, HNSW / IVF_PQ / DiskANN options, npz export) with local embeddings and Claude answers.
+Note: the original indexer module was never committed, so `indexer.py` in this repo is a rebuild that implements the same interface `server.py` calls (Milvus storage, HNSW / IVF_PQ / DiskANN options, npz export) with local embeddings and Claude answers.
 
 Runtime folders (`sessions/`, `uploads_tmp/`, `exports/`, `rag_index/`) are created on start and git-ignored.
 
